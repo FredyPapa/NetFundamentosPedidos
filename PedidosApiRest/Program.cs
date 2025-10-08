@@ -47,7 +47,7 @@ app.MapPost("api/Pedidos", (PedidoDto request) =>
         var producto = listaProductos.FirstOrDefault(p => p.Id == itemDto.ProductoId);
         if(producto is null)
         {
-            response.Mensaje = $"El ID {itemDto.ProductoId} no existe en la lista de productos";
+            response.Mensaje = $"El ID {itemDto.ProductoId} no existe en la lista de productos.";
             return Results.BadRequest(response);
         }
 
