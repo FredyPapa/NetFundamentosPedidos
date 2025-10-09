@@ -11,6 +11,11 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 var listaCliente = new List<Cliente>();
+/*{
+    new Cliente(){Id=1,Nombres="Fredy",Apellidos="Papa",Direccion="Puente Piedra"},
+    new Cliente(){Id=1,Nombres="Magda",Apellidos="Vera",Direccion="Puente Piedra"},
+    new Cliente(){Id=1,Nombres="Magda Tulita",Apellidos="Papa Vera",Direccion="Puente Piedra"}
+};*/
 var listaProductos = new List<Producto>();
 var listaPedidos = new List<Pedido>();
 
@@ -70,14 +75,24 @@ app.MapPost("api/Pedidos", (PedidoDto request) =>
     return Results.Ok();
 });
 
-app.MapGet("api/Clientes", () => Results.Ok(listaCliente));
+app.MapGet("api/Clientes", () => {
+    var respuesta = new RespuestaData<List<Cliente>>();
+
+    respuesta.Data = listaCliente;
+    respuesta.Resultado = true;
+    respuesta.Mensaje = $"Lista cargada correctamente con {listaCliente.Count} registros";
+
+    return Results.Ok(respuesta);
+});
 app.MapPost("api/Clientes", (Cliente request) =>
 {
     var resultado = !string.IsNullOrEmpty(request.Direccion);    // resultado puede ser true o false dependiendo de la dirección
     request.Id = listaCliente.Count + 1;
-    var response = new RespuestaComun();
+
+    var response = new RespuestaData<Cliente>();
     response.Resultado = resultado;
     response.Mensaje = resultado ? "Se agregó el cliente correctamente" : "La dirección es obligatoria";
+    response.Data = request;
     //
     if(response.Resultado)
         listaCliente.Add(request);
@@ -103,6 +118,15 @@ app.MapPost("api/Productos", (Producto request) =>
 
 });
 
+app.MapGet("api/test", () =>
+{
+    var response = new RespuestaData<int>();
+    response.Data = 100;
+    response.Resultado = true;
+    response.Mensaje = "Todo Ok";
+
+    return Results.Ok(response);
+});
 
 app.Run();
 
