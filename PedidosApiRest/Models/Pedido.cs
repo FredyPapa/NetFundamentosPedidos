@@ -1,6 +1,6 @@
 ﻿namespace PedidosApiRest.Models
 {
-    public class Pedido
+    public class Pedido: EntidadBase
     {
         public string NumeroPedido { get; set; } = null!;
         public Cliente Cliente { get; set; } = null!;
