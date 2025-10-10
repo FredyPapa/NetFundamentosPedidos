@@ -1,8 +1,9 @@
-﻿using PedidosApiRest.Models;
+﻿using PedidosApiRest.Interfaces;
+using PedidosApiRest.Models;
 
 namespace PedidosApiRest.Repositorios
 {
-    public class RepositorioPedidos:RepositorioComun<Pedido>
+    public class RepositorioPedidos:RepositorioComun<Pedido>, IRepositorioPedidos
     {
         public override void Agregar(Pedido item)
         {

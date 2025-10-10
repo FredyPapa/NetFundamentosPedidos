@@ -1,6 +1,7 @@
 using PedidosApiRest.Comun;
 using PedidosApiRest.Dto;
 using PedidosApiRest.Extensiones;
+using PedidosApiRest.Interfaces;
 using PedidosApiRest.Models;
 using PedidosApiRest.Repositorios;
 
@@ -9,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddTransient<IRepositorioClientes, RepositorioClientes>();
 
 var app = builder.Build();
 
@@ -70,12 +73,20 @@ app.MapPost("api/Pedidos", (PedidoDto request) =>
     return response.Resultado? Results.Ok(response):Results.BadRequest(response);
 });
 
-app.MapGet("api/Clientes", () => {
+app.MapGet("api/Clientes", async (IRepositorioClientes repositorio) => {
     var respuesta = new RespuestaData<List<Cliente>>();
 
-    respuesta.Data = listaClientes.ListarTodos();
-    respuesta.Resultado = true;
-    respuesta.Mensaje = $"Lista cargada correctamente con {listaClientes.Count} registros";
+    try
+    {
+        respuesta.Data = await repositorio.ListarTodosAsync();
+        respuesta.Resultado = true;
+        respuesta.Mensaje = $"Lista cargada correctamente con {listaClientes.Count} registros";
+    }
+    catch (Exception ex)
+    {
+        respuesta.Resultado = false;
+        respuesta.Mensaje= ex.Message;
+    }
 
     return Results.Ok(respuesta);
 });

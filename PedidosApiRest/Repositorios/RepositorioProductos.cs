@@ -1,8 +1,9 @@
-﻿using PedidosApiRest.Models;
+﻿using PedidosApiRest.Interfaces;
+using PedidosApiRest.Models;
 
 namespace PedidosApiRest.Repositorios
 {
-    public class RepositorioProductos:RepositorioComun<Producto>
+    public class RepositorioProductos:RepositorioComun<Producto>, IRepositorioProductos
     {
         public RepositorioProductos()
         {
