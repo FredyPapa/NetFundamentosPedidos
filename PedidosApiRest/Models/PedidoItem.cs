@@ -1,6 +1,6 @@
 ﻿namespace PedidosApiRest.Models
 {
-    public class PedidoItem: EntidadBase
+    public class PedidoItem
     {
         public Producto Producto { get; set; } = null!;
         public decimal PrecioUnitario { get; set; }

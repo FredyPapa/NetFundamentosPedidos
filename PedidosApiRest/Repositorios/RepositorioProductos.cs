@@ -13,5 +13,11 @@ namespace PedidosApiRest.Repositorios
                 new(){Id=3, Nombre="Webcam",Precio=120.70m}
             };
         }
+
+        public void Agregar(Producto elemento, string mensaje)
+        {
+            base.Agregar(elemento);
+            Console.WriteLine($"El mensaje fue: {mensaje}");
+        }
     }
 }

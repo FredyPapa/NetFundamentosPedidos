@@ -1,5 +1,6 @@
 using PedidosApiRest.Comun;
 using PedidosApiRest.Dto;
+using PedidosApiRest.Extensiones;
 using PedidosApiRest.Models;
 using PedidosApiRest.Repositorios;
 
@@ -56,12 +57,10 @@ app.MapPost("api/Pedidos", (PedidoDto request) =>
         pedido.Productos = items;
         pedido.Total = items.Sum(i => i.SubTotal);
 
-        pedido.NumeroPedido = $"PED-{(listaPedidos.Count + 1):0000}";
-
         listaPedidos.Agregar(pedido);
 
         response.Resultado = true;
-        response.Mensaje = "Pedido creado exitosamente";
+        response.Mensaje = $"Pedido N° {pedido.NumeroPedido} creado exitosamente";
     }
     catch (Exception ex)
     {
@@ -97,7 +96,18 @@ app.MapPost("api/Clientes", (Cliente request) =>
 
 });
 
-app.MapGet("api/Productos", () => Results.Ok(listaProductos.ListarTodos()));
+app.MapGet("api/Productos", () => 
+{
+    var resultado = listaProductos.ListarTodos();
+    return Results.Ok(resultado.OrdenarDescendente());
+});
+
+app.MapGet("api/Productos/{valor:int}", (int valor) =>
+{
+    var resultado = listaProductos.ListarTodos();
+    return Results.Ok(resultado.Filtrar(valor));
+});
+
 app.MapPost("api/Productos", (Producto request) =>
 {
     var resultado = request.Precio > 0;
@@ -107,7 +117,7 @@ app.MapPost("api/Productos", (Producto request) =>
     response.Mensaje = resultado ? "Se agregó el producto correctamente" : "El precio debe ser mayor a 0";
     //
     if (response.Resultado)
-        listaProductos.Agregar(request);
+        listaProductos.Agregar(request,"Desde el API de Productos");
     //
     return response.Resultado ? Results.Ok(response) : Results.BadRequest(response);
 

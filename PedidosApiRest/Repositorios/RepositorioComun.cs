@@ -9,7 +9,7 @@ namespace PedidosApiRest.Repositorios
 
         private T _value = default!;
 
-        public void Agregar( T item)
+        public virtual void Agregar( T item)
         {
             Console.WriteLine("Se agregó el item a la colección");
             item.Id = Lista.Count+1;
