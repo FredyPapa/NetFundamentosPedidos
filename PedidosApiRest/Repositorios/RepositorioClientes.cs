@@ -15,5 +15,12 @@ namespace PedidosApiRest.Repositorios
                 new(){Id=3,Nombres="Magda Tulita",Apellidos="Papa Vera",Direccion="Puente Piedra"}
             };
         }
+
+        public async Task<List<Cliente>> BuscarClientesAsync(string nombre)
+        {
+            return await Task.FromResult(Lista
+                .Where(c=>c.Nombres.Contains(nombre,StringComparison.InvariantCultureIgnoreCase))
+                .ToList());
+        }
     }
 }

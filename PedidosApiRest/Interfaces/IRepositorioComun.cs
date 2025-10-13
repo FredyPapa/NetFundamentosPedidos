@@ -8,5 +8,6 @@ namespace PedidosApiRest.Interfaces
         Task AgregarAsync(T item);
         Task<T> ObtenerPorIdAsync(int id);
         Task<List<T>> ListarTodosAsync();
+        int Count { get; }
     }
 }

@@ -15,9 +15,9 @@ namespace PedidosApiRest.Repositorios
             };
         }
 
-        public void Agregar(Producto elemento, string mensaje)
+        public async Task AgregarAsync(Producto elemento, string mensaje)
         {
-            base.Agregar(elemento);
+            await base.AgregarAsync(elemento);
             Console.WriteLine($"El mensaje fue: {mensaje}");
         }
     }

@@ -5,9 +5,9 @@ namespace PedidosApiRest.Repositorios
 {
     public class RepositorioPedidos:RepositorioComun<Pedido>, IRepositorioPedidos
     {
-        public override void Agregar(Pedido item)
+        public override async Task AgregarAsync(Pedido item)
         {
-            base.Agregar(item);
+            await base.AgregarAsync(item);
             item.NumeroPedido = $"PED-{Count:0000}";
         }
     }

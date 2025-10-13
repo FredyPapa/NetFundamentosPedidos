@@ -12,12 +12,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 builder.Services.AddTransient<IRepositorioClientes, RepositorioClientes>();
+builder.Services.AddTransient<IRepositorioProductos, RepositorioProductos>();
+builder.Services.AddTransient<IRepositorioPedidos, RepositorioPedidos>();
 
 var app = builder.Build();
-
-var listaClientes = new RepositorioClientes();
-var listaProductos = new RepositorioProductos();
-var listaPedidos = new RepositorioPedidos();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -73,6 +71,23 @@ app.MapPost("api/Pedidos", (PedidoDto request) =>
     return response.Resultado? Results.Ok(response):Results.BadRequest(response);
 });
 
+app.MapGet("api/Clientes/{filtro}", async (string filtro, IRepositorioClientes repositorio) => {
+    var respuesta = new RespuestaData<List<Cliente>>();
+
+    try
+    {
+        respuesta.Data = await repositorio.BuscarClientesAsync(filtro);
+        respuesta.Resultado = true;
+        respuesta.Mensaje = $"Lista cargada correctamente con {respuesta.Data.Count} registros";
+    }
+    catch (Exception ex)
+    {
+        respuesta.Resultado = false;
+        respuesta.Mensaje= ex.Message;
+    }
+
+    return Results.Ok(respuesta);
+});
 app.MapGet("api/Clientes", async (IRepositorioClientes repositorio) => {
     var respuesta = new RespuestaData<List<Cliente>>();
 
@@ -85,7 +100,7 @@ app.MapGet("api/Clientes", async (IRepositorioClientes repositorio) => {
     catch (Exception ex)
     {
         respuesta.Resultado = false;
-        respuesta.Mensaje= ex.Message;
+        respuesta.Mensaje = ex.Message;
     }
 
     return Results.Ok(respuesta);
