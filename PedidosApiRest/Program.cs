@@ -1,4 +1,7 @@
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using PedidosApiRest.Comun;
+using PedidosApiRest.Database;
 using PedidosApiRest.Dto;
 using PedidosApiRest.Extensiones;
 using PedidosApiRest.Interfaces;
@@ -14,9 +17,24 @@ builder.Services.AddOpenApi();
 //Para indicar que vamos a usar controladores
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<IRepositorioClientes, RepositorioClientes>();
-builder.Services.AddSingleton<IRepositorioProductos, RepositorioProductos>();
-builder.Services.AddSingleton<IRepositorioPedidos, RepositorioPedidos>();
+//Para ADO.NET
+builder.Services.AddScoped(_ =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("GalaxyDb");
+    var connection = new SqlConnection(connectionString);
+    connection.Open();
+    return connection;
+});
+
+//Para EntityFramework Core
+builder.Services.AddDbContext<PedidosDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("GalaxyDb"));
+});
+
+builder.Services.AddScoped<IRepositorioClientes, RepositorioClientes>();
+builder.Services.AddScoped<IRepositorioProductos, RepositorioProductos>();
+builder.Services.AddScoped<IRepositorioPedidos, RepositorioPedidos>();
 
 var app = builder.Build();
 
