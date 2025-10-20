@@ -17,6 +17,7 @@ builder.Services.AddOpenApi();
 //Para indicar que vamos a usar controladores
 builder.Services.AddControllers();
 
+/*
 //Para ADO.NET
 builder.Services.AddScoped(_ =>
 {
@@ -25,11 +26,16 @@ builder.Services.AddScoped(_ =>
     connection.Open();
     return connection;
 });
+*/
 
 //Para EntityFramework Core
 builder.Services.AddDbContext<PedidosDbContext>(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("GalaxyDb"));
+    //Esto es para SQL Server
+    //options.UseSqlServer(builder.Configuration.GetConnectionString("GalaxyDb"));
+
+    //Esto es para PostgreSQL
+    options.UseNpgsql(builder.Configuration.GetConnectionString("GalaxyPostgres"));
 });
 
 builder.Services.AddScoped<IRepositorioClientes, RepositorioClientes>();
