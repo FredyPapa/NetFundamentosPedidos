@@ -13,6 +13,7 @@ namespace PedidosApiRest.Database
         public DbSet<PedidoItem> PedidoItems { get; set; }
         public DbSet<Producto> Productos { get; set; }
         public DbSet<Cliente> Clientes { get; set; }
+        public DbSet<Usuario> Usuarios { get; set; }
 
     }
 }

@@ -8,20 +8,18 @@ namespace PedidosApiRest.Repositorios
 {
     public class RepositorioClientes:RepositorioComun<Cliente>, IRepositorioClientes
     {
-        //private readonly SqlConnection _connection;
+        private readonly SqlConnection _connection;
 
-        //public RepositorioClientes(PedidosDbContext pedidosDbContext, SqlConnection connection)
-        public RepositorioClientes(PedidosDbContext pedidosDbContext)
+        public RepositorioClientes(PedidosDbContext pedidosDbContext, SqlConnection connection)
             :base(pedidosDbContext)
         {
-            //_connection = connection;
+            _connection = connection;
         }
 
         public async Task<List<Cliente>> BuscarClientesAsync(string nombre)
         {
             var clientes = new List<Cliente>();
 
-            /*
             using(var command = new SqlCommand("SELECT * FROM Clientes WHERE Nombres LIKE @nombre",_connection))
             {
                 command.Parameters.AddWithValue("@nombre", $"%{nombre}%");
@@ -39,7 +37,6 @@ namespace PedidosApiRest.Repositorios
                     }
                 }
             }
-            */
 
             return clientes;
         }
