@@ -10,12 +10,26 @@ using PedidosApiRest.Repositorios;
 
 var builder = WebApplication.CreateBuilder(args);
 
+//Configurar CORS
+var corsConfiguration = "ApiRestCORS";
+
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 //Para indicar que vamos a usar controladores
 builder.Services.AddControllers();
+
+//Configurar CORS
+builder.Services.AddCors(config =>
+{
+    config.AddPolicy(corsConfiguration, policy =>
+    {
+        policy.AllowAnyOrigin()
+        .AllowAnyMethod()
+        .AllowAnyHeader();
+    });
+});
 
 //Para ADO.NET
 builder.Services.AddScoped(_ =>
@@ -100,6 +114,8 @@ app.MapPost("/api/Usuarios", async (Usuario request, IRepositorioUsuarios repo) 
 });
 
 app.MapControllers();
+
+app.UseCors(corsConfiguration);
 
 app.Run();
 

@@ -1,0 +1,50 @@
+﻿@page "/productos/new"
+@inject HttpClient HttpClient;
+@inject NavigationManager NavigationManager;
+@using PedidosWasm.Models
+
+<PageTitle>Nuevo Producto</PageTitle>
+<h3 class="text-success mb-3">Crear Producto</h3>
+
+<EditForm Model="Producto" OnSubmit="OnSubmit">
+    <div class="row">
+        <div class="col-6">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del producto:</label>
+                <input type="text" class="form-control" id="nombre" @bind-value="Producto.Nombre" placeholder="Nombre del producto"/>
+            </div>
+            <div class="mb-3">
+                <label for="precio" class="form-label">Precio:</label>
+                <InputNumber class="form-control" id="precio" @bind-Value="Producto.Precio"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <button type="submit" class="btn btn-success">Guardar</button>
+        </div>
+    </div>
+
+</EditForm>
+
+
+@code {
+    public Producto Producto { get; set; } = new();
+
+    //Delegado Action asíncrono
+    private async Task OnSubmit()
+    {
+        try
+        {
+            var response = await HttpClient.PostAsJsonAsync("api/productos", Producto);
+            if (response.IsSuccessStatusCode)
+            {
+                NavigationManager.NavigateTo("productos");
+            }
+        }
+        catch(Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+    }
+}

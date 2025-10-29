@@ -1,0 +1,70 @@
+﻿@page "/productos"
+@inject HttpClient HttpClient
+@using PedidosWasm.Models
+
+<PageTitle>Lista de Productos</PageTitle>
+<h3 class="text-success">Lista de Productos</h3>
+<div class="d-flex gap-3">
+    <button type="button" class="btn btn-success" @onclick="CargarData">Cargar datos</button>
+    <a href="productos/new" class="btn btn-primary">Nuevo producto</a>
+</div>
+
+@if(Productos is null)
+{
+    <p class="mt-2 alert alert-info">Sin datos para mostrar</p>
+}
+else
+{
+    <table class="table table-hover mt-3">
+        <thead>
+            <tr class="table-success">
+                <th>Id</th>
+                <th>Nombre</th>
+                <th class="text-end">Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var item in Productos){
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Nombre</td>
+                    <td class="text-end">$ @item.Precio.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+
+    public List<Producto>? Productos { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Console.WriteLine("OnInitialized");
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        //await CargarData();
+    }
+
+    private async Task CargarData()
+    {
+        try
+        {
+            var response = await HttpClient.GetFromJsonAsync<BaseResponse<List<Producto>>>("api/productos");
+
+            if (response is { Resultado: true, Data: not null })
+            {
+                Console.WriteLine("El resultado del endpoint fue: {0}", response.Resultado);
+                Productos = response.Data;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+    }
+
+}
